@@ -1,0 +1,23 @@
+[workspace]
+name = "liquid"
+version = "0.1.0"
+platforms = ["osx-arm64", "linux-64"]
+channels = [
+    "conda-forge", 
+    "https://prefix.dev/pixi-build-backends"
+]
+preview = ["pixi-build"]
+
+[dependencies]
+python = "3.12.*"
+mujoco = "*"
+matplotlib = "*"
+pytorch = ">=2.12.0,<3"
+
+
+[tasks]
+simulate = "python simulate.py"
+visualize = "python -c 'from simulate import visualize; visualize()'"
+
+[environments]
+default = { solve-group = "default" }
